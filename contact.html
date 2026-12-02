@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parlons de votre projet | Amazonie-Digital</title>
+    <link rel="stylesheet" href="style3.css" />
+    <script src="integrations.js"></script>
+    <script src="scroll-motion.js" defer></script>
+  </head>
+  <body class="message-page">
+    <div class="contact-strip">
+      <div class="contact-strip-inner">
+        <span><b>E-MAIL</b> Coordonnées à renseigner</span>
+        <span><b>TÉLÉPHONE</b> Numéro à renseigner</span>
+      </div>
+    </div>
+
+    <aside class="site-rail" aria-label="Identité Amazonie-Digital">
+      <a class="site-rail-brand" href="index.html" aria-label="Retour à l’accueil Amazonie-Digital">A<span>·</span>D</a>
+      <div class="site-rail-line"></div>
+      <span class="site-rail-loop">IMAGE · WEB · PHOTO · NUMÉRIQUE · IMAGE · WEB · PHOTO · NUMÉRIQUE</span>
+      <span class="site-rail-caption">STUDIO CRÉATIF</span>
+    </aside>
+
+    <nav class="navbar" aria-label="Navigation">
+      <a class="logo" href="index.html">AMAZONIE-DIGITAL</a>
+      <a class="tab active" href="index.html">Retour au site</a>
+    </nav>
+
+    <main class="message-shell">
+      <div class="message-card">
+        <div class="eyebrow">Contact · Amazonie-Digital</div>
+        <h1>Parlons de votre <span>projet.</span></h1>
+        <p class="message-intro">Choisis le formulaire adapté : chaque demande recueille les détails utiles à ton projet.</p>
+
+        <div class="form-kind-switch" role="group" aria-label="Type de projet">
+          <button class="form-kind-button active" type="button" data-form-kind="audiovisuel" aria-pressed="true">
+            Audiovisuel <span>Vidéo · Photo · Image de marque</span>
+          </button>
+          <button class="form-kind-button" type="button" data-form-kind="web" aria-pressed="false">
+            Création web <span>Site · Automatisation · Maintenance</span>
+          </button>
+        </div>
+
+        <form id="audiovisual-message-form" class="message-form project-form" data-form-panel="audiovisuel">
+          <input type="hidden" name="category" value="audiovisuel" />
+          <div class="message-form-grid">
+            <label class="message-field">
+              <span>Votre nom</span>
+              <input name="name" autocomplete="name" required />
+            </label>
+            <label class="message-field">
+              <span>Votre e-mail</span>
+              <input name="email" type="email" autocomplete="email" required />
+            </label>
+            <label class="message-field message-field-wide">
+              <span>Prestation audiovisuelle</span>
+              <select name="service" data-service-select="audiovisuel" required>
+                <option value="video-marque">Vidéo de marque</option>
+                <option value="seance-photo">Séance photo</option>
+                <option value="pack-images-marque">Pack images de marque</option>
+                <option value="autre-audiovisuel">Autre projet audiovisuel</option>
+              </select>
+            </label>
+            <label class="message-field">
+              <span>Date souhaitée</span>
+              <input name="desired_date" type="date" />
+            </label>
+            <label class="message-field">
+              <span>Lieu du projet</span>
+              <input name="location" autocomplete="address-level2" placeholder="Ville ou lieu de tournage" />
+            </label>
+            <label class="message-field message-field-wide">
+              <span>Décris ton idée, le style et les images souhaitées</span>
+              <textarea name="message" rows="5" required></textarea>
+            </label>
+          </div>
+          <button class="btn dark message-submit" type="submit">Envoyer ma demande audiovisuelle</button>
+        </form>
+
+        <form id="web-message-form" class="message-form project-form" data-form-panel="web" hidden>
+          <input type="hidden" name="category" value="creation-web" />
+          <div class="message-form-grid">
+            <label class="message-field">
+              <span>Votre nom</span>
+              <input name="name" autocomplete="name" required />
+            </label>
+            <label class="message-field">
+              <span>Votre e-mail</span>
+              <input name="email" type="email" autocomplete="email" required />
+            </label>
+            <label class="message-field message-field-wide">
+              <span>Prestation web</span>
+              <select name="service" data-service-select="web" required>
+                <option value="site-vitrine">Site vitrine</option>
+                <option value="site-demandes-suivies">Site + demandes suivies</option>
+                <option value="commandes-automatisees-depenses">Sites + demandes automatisées + suivies des dépenses</option>
+                <option value="maintien-site">Service de maintien</option>
+              </select>
+            </label>
+            <label class="message-field message-field-wide">
+              <span>Site actuel, si tu en as un</span>
+              <input name="current_site" type="url" placeholder="https://exemple.fr" />
+            </label>
+            <label class="message-field message-field-wide">
+              <span>Décris ton activité, tes besoins et les fonctionnalités souhaitées</span>
+              <textarea name="message" rows="5" required></textarea>
+            </label>
+          </div>
+          <button class="btn dark message-submit" type="submit">Envoyer ma demande web</button>
+        </form>
+
+        <p id="message-status" class="message-status" role="status" aria-live="polite">À l’envoi, les informations de ce formulaire seront transmises à Make pour traiter votre demande.</p>
+        <div id="payment-followup" class="payment-followup" hidden>
+          <p>Votre demande web est transmise. Vous pouvez maintenant régler la formule choisie.</p>
+          <a id="payment-followup-link" class="formula-cta" href="#" target="_blank" rel="noopener noreferrer">Accéder au paiement Stripe</a>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      /* ---------- 1. Configuration du formulaire ---------- */
+      const params = new URLSearchParams(window.location.search);
+      const requestedService = params.get("service"); // ex. contact.html?service=site-vitrine
+      const MAKE_WEBHOOK_URLS = window.AMAZONIE_INTEGRATIONS?.makeWebhookUrls || {};
+      const STRIPE_PAYMENT_LINKS = window.AMAZONIE_INTEGRATIONS?.stripePaymentLinks || {};
+
+      const messageStatus = document.getElementById("message-status");
+      const paymentFollowup = document.getElementById("payment-followup");
+      const paymentFollowupLink = document.getElementById("payment-followup-link");
+      const formKindButtons = [...document.querySelectorAll("[data-form-kind]")];
+      const formPanels = [...document.querySelectorAll("[data-form-panel]")];
+
+      const stripeKeyByService = {
+        "site-vitrine": "siteVitrine",
+        "site-demandes-suivies": "siteDemandesSuivies",
+        "commandes-automatisees-depenses": "sitesAutomatisesSuiviDepenses",
+        "maintien-site": "serviceMaintien",
+      };
+
+      // Valeurs envoyées par les boutons de demande des formules.
+      const serviceToKind = {
+        "video-marque": "audiovisuel",
+        "seance-photo": "audiovisuel",
+        "pack-images-marque": "audiovisuel",
+        "autre": "audiovisuel",
+        "autre-audiovisuel": "audiovisuel",
+        "site-vitrine": "web",
+        "site-demandes-suivies": "web",
+        "commandes-automatisees-depenses": "web",
+        "maintien-site": "web",
+      };
+
+      /* ---------- 2. Sélection de la catégorie ---------- */
+      const selectFormKind = (kind) => {
+        paymentFollowup.hidden = true;
+        paymentFollowupLink.removeAttribute("href");
+        document.body.classList.toggle("web-form-theme", kind === "web");
+        formKindButtons.forEach((button) => {
+          const isActive = button.dataset.formKind === kind;
+          button.classList.toggle("active", isActive);
+          button.setAttribute("aria-pressed", String(isActive));
+        });
+        formPanels.forEach((panel) => {
+          panel.hidden = panel.dataset.formPanel !== kind;
+        });
+      };
+
+      formKindButtons.forEach((button) => {
+        button.addEventListener("click", () => selectFormKind(button.dataset.formKind));
+      });
+
+      /* ---------- 3. Présélection de la prestation ---------- */
+      const selectedKind = serviceToKind[requestedService] || "audiovisuel";
+      selectFormKind(selectedKind);
+
+      if (requestedService === "autre") {
+        document.querySelector('[data-service-select="audiovisuel"]').value = "autre-audiovisuel";
+      } else if (requestedService) {
+        const selectedService = document.querySelector(`[data-service-select="${selectedKind}"]`);
+        if (selectedService && [...selectedService.options].some((option) => option.value === requestedService)) {
+          selectedService.value = requestedService;
+        }
+      }
+
+      /* ---------- 4. Transmission des demandes ---------- */
+      document.querySelectorAll(".project-form").forEach((messageForm) => {
+        messageForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (!messageForm.reportValidity()) return;
+
+          const webhookUrl = MAKE_WEBHOOK_URLS[messageForm.dataset.formPanel] || "";
+          if (!webhookUrl) {
+            messageStatus.textContent = "Le formulaire est prêt. Le webhook Make doit encore être renseigné pour transmettre votre demande.";
+            return;
+          }
+
+          const submitButton = messageForm.querySelector("button[type='submit']");
+          const formData = new FormData(messageForm);
+          const selectedService = formData.get("service");
+          submitButton.disabled = true;
+          messageStatus.textContent = "Envoi de votre demande…";
+
+          try {
+            await fetch(webhookUrl, {
+              method: "POST",
+              mode: "no-cors",
+              body: new URLSearchParams(formData),
+            });
+            messageForm.reset();
+            if (messageForm.dataset.formPanel === "web") {
+              const stripeKey = stripeKeyByService[selectedService];
+              const checkoutUrl = stripeKey ? STRIPE_PAYMENT_LINKS[stripeKey] : "";
+              if (checkoutUrl) {
+                paymentFollowupLink.href = checkoutUrl;
+                paymentFollowup.hidden = false;
+                messageStatus.textContent = "Merci, votre demande web a été transmise.";
+              } else {
+                messageStatus.textContent = "Merci, votre demande a été transmise. Le lien de paiement de cette formule n’est pas encore disponible.";
+              }
+            } else {
+              messageStatus.textContent = "Merci, votre demande audiovisuelle a été transmise.";
+            }
+          } catch {
+            messageStatus.textContent = "L’envoi a échoué. Réessaie dans un instant.";
+          } finally {
+            submitButton.disabled = false;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

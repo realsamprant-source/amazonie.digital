@@ -6,11 +6,26 @@
     <title>Amazonie-Digital | Audiovisuel & Web</title>
 
     <link rel="stylesheet" href="style3.css" />
-    <link rel="shortcut icon" href="file_00000000d91861fdb976f9fa6ca82692.png" />
+    <script src="integrations.js"></script>
+    <script src="scroll-motion.js" defer></script>
   </head>
 
   <body>
-    <!-- NAVBAR -->
+    <div class="contact-strip">
+      <div class="contact-strip-inner">
+        <span><b>E-MAIL</b> Coordonnées à renseigner</span>
+        <span><b>TÉLÉPHONE</b> Numéro à renseigner</span>
+      </div>
+    </div>
+
+    <aside class="site-rail" aria-label="Identité Amazonie-Digital">
+      <a class="site-rail-brand" href="#home" data-goto="home" aria-label="Retour à l’accueil Amazonie-Digital">A<span>·</span>D</a>
+      <div class="site-rail-line"></div>
+      <span class="site-rail-loop">IMAGE · WEB · PHOTO · NUMÉRIQUE · IMAGE · WEB · PHOTO · NUMÉRIQUE · IMAGE · WEB · PHOTO · NUMÉRIQUE</span>
+      <span class="site-rail-caption">STUDIO CRÉATIF</span>
+    </aside>
+
+    <!-- NAVIGATION PRINCIPALE -->
     <nav class="navbar">
       <div class="logo">AMAZONIE-DIGITAL</div>
 
@@ -22,7 +37,7 @@
     </nav>
 
     <main>
-      <!-- HOME -->
+      <!-- ACCUEIL -->
       <section id="home" class="section active home">
         <div class="container home-grid">
           <div>
@@ -31,8 +46,8 @@
             <h1 class="reveal-3d">Amazonie<br /><span>Digital</span></h1>
 
             <p class="home-intro reveal-3d">
-              Un studio qui mélange nature, cinéma et technologie pour créer des
-              images et des sites qui rendent fier.
+              Images, films et sites web pensés pour faire rayonner ton projet.
+              Un studio créatif où la nature rencontre le cinéma et le digital.
             </p>
 
             <div class="home-actions reveal-3d">
@@ -42,6 +57,9 @@
               <button class="btn light" data-goto="digital">
                 Voir la création web
               </button>
+              <a class="btn light" href="indexvideo.html">
+                Voir le film du studio
+              </a>
             </div>
           </div>
 
@@ -59,9 +77,78 @@
             </div>
           </div>
         </div>
+
+        <div class="container home-formula-overview">
+          <div class="home-formula-heading reveal-3d">
+            <div>
+              <div class="eyebrow">Les formules du studio</div>
+              <h2>Deux façons de faire<br /><span>rayonner votre projet.</span></h2>
+            </div>
+            <p>Audiovisuel et création web, réunis au même endroit.</p>
+          </div>
+
+          <div class="home-formula-types">
+            <article class="home-formula-type audiovisual reveal-3d">
+              <div class="eyebrow">01 · Audiovisuel</div>
+              <h3>Films, photos<br /><span>& images de marque</span></h3>
+              <ul>
+                <li><span>Vidéo de marque</span><strong>Sur devis</strong></li>
+                <li><span>Séance photo</span><strong>Sur devis</strong></li>
+                <li><span>Pack images de marque</span><strong>Sur devis</strong></li>
+              </ul>
+              <a class="home-formula-link" href="#formules-audiovisuelles" data-goto="formules-audiovisuelles">Voir les formules audiovisuelles</a>
+            </article>
+
+            <article class="home-formula-type web reveal-3d">
+              <div class="eyebrow">02 · Création web</div>
+              <h3>Des sites utiles<br /><span>et faits pour grandir</span></h3>
+              <ul>
+                <li><span>Site vitrine</span><strong>690,00 €</strong></li>
+                <li><span>Site + demandes suivies</span><strong>1 490,00 €</strong></li>
+                <li><span>Sites + demandes automatisées + suivies des dépenses</span><strong>2 490,00 €</strong></li>
+                <li><span>Service de maintien</span><strong>59,00 € / mois</strong></li>
+              </ul>
+              <a class="home-formula-link" href="#web-formules" data-goto="web-formules">Voir les formules web</a>
+            </article>
+          </div>
+        </div>
+
+        <div class="container home-faq">
+          <div class="home-faq-heading reveal-3d">
+            <div class="eyebrow">Questions fréquentes</div>
+            <h2>Quelques réponses<br /><span>avant de se lancer.</span></h2>
+          </div>
+          <div class="home-faq-list">
+            <details class="faq-item reveal-3d">
+              <summary>Comment demander un devis ?</summary>
+              <p>Choisissez une formule puis envoyez votre demande. Nous préciserons ensemble vos besoins, le périmètre et le tarif final.</p>
+            </details>
+            <details class="faq-item reveal-3d">
+              <summary>Quelles prestations audiovisuelles proposez-vous ?</summary>
+              <p>Vidéo de marque, séance photo et pack d’images de marque. Chaque projet est chiffré selon le lieu, la durée et les livrables souhaités.</p>
+            </details>
+            <details class="faq-item reveal-3d">
+              <summary>Que comprend une formule de création web ?</summary>
+              <p>Le contenu dépend de la formule choisie : site vitrine, suivi des demandes ou automatisations et suivi des dépenses. Les détails sont confirmés avant le démarrage.</p>
+            </details>
+            <details class="faq-item reveal-3d">
+              <summary>Le service de maintien est-il mensuel ?</summary>
+              <p>Oui. Le service de maintien est affiché à 59 € par mois. Le périmètre et les modalités sont définis ensemble avant souscription.</p>
+            </details>
+            <details class="faq-item reveal-3d">
+              <summary>Puis-je demander une prestation personnalisée ?</summary>
+              <p>Bien sûr. Décrivez votre besoin dans le formulaire correspondant; nous reviendrons vers vous pour préciser les possibilités.</p>
+            </details>
+            <details class="faq-item reveal-3d">
+              <summary>Comment se passe le paiement ?</summary>
+              <p>Les modalités sont communiquées avec la proposition de projet. Les liens de paiement en ligne ne sont utilisés qu’après validation de l’offre.</p>
+            </details>
+          </div>
+        </div>
+
       </section>
 
-      <!-- PHOTO -->
+      <!-- AUDIOVISUEL -->
       <section id="photo" class="section photo">
         <div class="container">
           <div class="photo-hero">
@@ -94,45 +181,105 @@
             </p>
           </div>
 
-          <div class="photo-gallery">
-           <article
-              class="gallery-item reveal-3d"
-              onmouseenter="this.querySelector('video').play()"
-              
-            >
-              <span class="gallery-number">01</span>
-              <span class="gallery-title">Vidéo</span>
-              <video controls muted loop autoplay="true">
-                <source src="./legendarys_3.mp4" type="video/mp4" />
-              </video>
-            </article>
-
-            <article class="gallery-item reveal-3d">
-              <span class="gallery-number">02</span>
-              <span class="gallery-title">Photo</span>
-              <img src="DSC02495.1.png" alt="Photo" />
-            </article>
-
-            <article class="gallery-item reveal-3d">
-              <span class="gallery-number">03</span>
-              <span class="gallery-title">Impact Visuel</span>
-              <img src="pub.jpg" alt="Impact Visuel" />
-            </article>
-          </div>
         </div>
+        <!-- AUDIOVISUEL : formules (cible des liens data-goto="formules-audiovisuelles") -->
+        <section id="formules-audiovisuelles" class="audiovisual-formulas">
+          <div class="container">
+            <div class="offer-heading audiovisual-heading reveal-3d">
+              <div>
+                <div class="eyebrow">Formules audiovisuelles</div>
+                <h2>Des images qui<br /><span>font rayonner votre marque.</span></h2>
+              </div>
+              <p>Vidéo, photographie et création d’images réunies autour de votre univers.</p>
+            </div>
+
+            <div class="audiovisual-formula-grid">
+              <article class="audiovisual-formula-card audiovisual-cover-card reveal-3d hover-video-area">
+                <div class="audiovisual-formula-media video-formula-media">
+                  <video muted loop playsinline preload="metadata" aria-label="Extrait vidéo du studio">
+                    <source src="legendarys_3.mp4" type="video/mp4" />
+                  </video>
+                  <span class="audiovisual-media-label">VIDÉO</span>
+                </div>
+                <div class="audiovisual-formula-copy audiovisual-cover-copy">
+                  <span class="formula-number">01 · FILM</span>
+                  <h3>Vidéo de marque</h3>
+                  <p class="audiovisual-price">Sur devis</p>
+                  <p>Tournage et montage d’une vidéo pour présenter votre activité, vos services ou votre savoir-faire.</p>
+                  <a class="formula-cta" href="contact.html?service=video-marque">Demander cette formule</a>
+                </div>
+              </article>
+
+              <article class="audiovisual-formula-card audiovisual-cover-card reveal-3d">
+                <div class="audiovisual-formula-media photo-formula-media">
+                  <img src="DSC02495.1.png" alt="Portrait réalisé par le studio Amazonie-Digital" loading="lazy" />
+                  <span class="audiovisual-media-label">PHOTOGRAPHIE</span>
+                </div>
+                <div class="audiovisual-formula-copy audiovisual-cover-copy">
+                  <span class="formula-number">02 · PHOTO</span>
+                  <h3>Séance photo</h3>
+                  <p class="audiovisual-price">Sur devis</p>
+                  <p>Portraits, gestes métier et détails pour donner une image juste à votre activité.</p>
+                  <a class="formula-cta" href="contact.html?service=seance-photo">Demander cette formule</a>
+                </div>
+              </article>
+
+              <article class="audiovisual-formula-card audiovisual-cover-card reveal-3d">
+                <div class="audiovisual-formula-media brand-formula-media" role="img" aria-label="Forêt tropicale dans l’univers visuel Amazonie-Digital">
+                  <span class="brand-formula-mark">A<span>·</span>D</span>
+                  <span class="brand-formula-caption">IMAGES DE MARQUE</span>
+                  <span class="audiovisual-media-label">IDENTITÉ VISUELLE</span>
+                </div>
+                <div class="audiovisual-formula-copy audiovisual-cover-copy">
+                  <span class="formula-number">03 · SIGNATURE</span>
+                  <h3>Pack images de marque</h3>
+                  <p class="audiovisual-price">Sur devis</p>
+                  <p>Un ensemble cohérent de photos et de séquences vidéo adapté à l’univers de votre marque.</p>
+                  <a class="formula-cta" href="contact.html?service=pack-images-marque">Demander cette formule</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="audiovisual-formula-footer reveal-3d">
+              <p class="formula-note">Le nombre d’images, la durée, le montage, les retouches et le tarif sont définis selon votre projet avant le tournage.</p>
+              <a class="btn dark" href="contact.html?service=autre">Parler d’un projet</a>
+            </div>
+
+          </div>
+        </section>
+
       </section>
 
-      <!-- DIGITAL -->
+      <!-- CRÉATION WEB -->
       <section id="digital" class="section digital">
         <div class="container">
           <div class="digital-hero">
-            <div class="eyebrow reveal-3d">Création de sites web</div>
-            <h2 class="reveal-3d">Une identité<br /><span>digitale</span></h2>
+            <div class="digital-hero-copy">
+              <div class="eyebrow reveal-3d">Création de sites web</div>
+              <h2 class="reveal-3d">Une identité<br /><span>digitale</span></h2>
 
-            <p class="digital-intro reveal-3d">
-              Des sites pensés comme des expériences : rapides, élégants,
-              immersifs.
-            </p>
+              <p class="digital-intro reveal-3d">
+                Des sites pensés comme des expériences : rapides, élégants,
+                immersifs.
+              </p>
+            </div>
+
+            <div class="digital-code-visual reveal-3d" aria-label="Aperçu de code pour un site web">
+              <div class="digital-code-window">
+                <div class="digital-code-bar">
+                  <span></span><span></span><span></span>
+                  <b>accueil.html</b>
+                </div>
+                <pre><code><span class="code-muted">01</span> <span class="code-purple">&lt;main</span> <span class="code-gold">class</span>=<span class="code-green">"studio"</span><span class="code-purple">&gt;</span>
+<span class="code-muted">02</span>   <span class="code-purple">&lt;h1&gt;</span>Amazonie Digital<span class="code-purple">&lt;/h1&gt;</span>
+<span class="code-muted">03</span>   <span class="code-purple">&lt;p&gt;</span>Des idées prennent forme.<span class="code-purple">&lt;/p&gt;</span>
+<span class="code-muted">04</span>   <span class="code-purple">&lt;a</span> <span class="code-gold">href</span>=<span class="code-green">"#projets"</span><span class="code-purple">&gt;</span>
+<span class="code-muted">05</span>     Découvrir les projets
+<span class="code-muted">06</span>   <span class="code-purple">&lt;/a&gt;</span>
+<span class="code-muted">07</span> <span class="code-purple">&lt;/main&gt;</span></code></pre>
+                <span class="digital-code-caption">HTML · CSS · ADAPTÉ AUX ÉCRANS</span>
+              </div>
+            </div>
           </div>
 
           <div class="services">
@@ -143,113 +290,192 @@
             </article>
 
             <article class="service reveal-3d">
-              <span class="service-number">02 / DEVELOPMENT</span>
+              <span class="service-number">02 / DÉVELOPPEMENT</span>
               <h3>Sites sur mesure</h3>
               <p>Interfaces fluides, responsives, optimisées.</p>
             </article>
 
             <article class="service reveal-3d">
-              <span class="service-number">03 / STRATEGY</span>
+              <span class="service-number">03 / STRATÉGIE</span>
               <h3>Expérience digitale</h3>
               <p>Parcours utilisateur conçu pour créer de la confiance.</p>
             </article>
           </div>
 
-          <div class="pricing">
-            <a class="price-button reveal-3d" href="#contact">
-              <span class="price-title">Site vitrine — 899,99 €</span>
-              <span class="price-details">
-                Présence forte et simple pour ton univers.
-              </span>
-            </a>
+          <!-- CRÉATION WEB : formules (cible des liens data-goto="web-formules") -->
+          <div id="web-formules" class="web-formulas">
+            <div class="offer-heading reveal-3d">
+              <div>
+                <div class="eyebrow">Les formules web</div>
+                <h2>Des solutions pensées<br /><span>pour votre activité.</span></h2>
+              </div>
+              <p>Choisissez l’accompagnement qui correspond à votre projet.</p>
+            </div>
 
-            <a class="price-button reveal-3d" href="#contact">
-              <span class="price-title">Site boutique — 1 599,99 €</span>
-              <span class="price-details">
-                Produits, panier, paiement, expérience premium.
-              </span>
-            </a>
+            <div class="formula-grid">
+              <article class="formula-card reveal-3d">
+                <span class="formula-number">01 · CRÉATION</span>
+                <h3>Site vitrine</h3>
+                <p class="formula-price">690,00 €</p>
+                <p>Conception et mise en ligne d’un site vitrine pour présenter votre activité et vos offres.</p>
+                <div class="formula-actions">
+                  <a class="formula-cta" href="contact.html?service=site-vitrine">Demander cette formule</a>
+                </div>
+              </article>
 
-            <a class="price-button reveal-3d" href="#contact">
-              <span class="price-title">Site forum — 1 999,99 €</span>
-              <span class="price-details">
-                Profils, discussions, messages, communauté.
-              </span>
-            </a>
+              <article class="formula-card reveal-3d">
+                <span class="formula-number">02 · SUIVI DES DEMANDES</span>
+                <h3>Site + demandes suivies</h3>
+                <p class="formula-price">1 490,00 €</p>
+                <p>Un site avec un parcours dédié pour recevoir et suivre les demandes de vos clients.</p>
+                <div class="formula-actions">
+                  <a class="formula-cta" href="contact.html?service=site-demandes-suivies">Demander cette formule</a>
+                </div>
+              </article>
+
+              <article class="formula-card reveal-3d">
+                <span class="formula-number">03 · AUTOMATISATION</span>
+                <h3>Sites + demandes automatisées + suivies des dépenses</h3>
+                <p class="formula-price">2 490,00 €</p>
+                <p>Un site avec automatisation des demandes et suivi des dépenses, avec classement et graphiques.</p>
+                <div class="formula-actions">
+                  <a class="formula-cta" href="contact.html?service=commandes-automatisees-depenses">Demander cette formule</a>
+                </div>
+              </article>
+
+              <article class="formula-card reveal-3d">
+                <span class="formula-number">04 · ACCOMPAGNEMENT</span>
+                <h3>Service de maintien</h3>
+                <p class="formula-price">59,00 € <small>/ mois</small></p>
+                <p>Mises à jour, échanges réguliers, résolution de problèmes et évolutions de votre site.</p>
+                <div class="formula-actions">
+                  <a class="formula-cta" href="contact.html?service=maintien-site">Demander cette formule</a>
+                </div>
+              </article>
+            </div>
+
+            <p class="formula-note reveal-3d">
+              Le périmètre, les tarifs et les éventuels frais externes sont confirmés avant le démarrage. Aucun résultat commercial ni classement Google n’est garanti.
+            </p>
           </div>
+
         </div>
       </section>
     </main>
 
-    <!-- FOOTER -->
+    <!-- PIED DE PAGE -->
     <footer id="contact" class="footer reveal-3d">
-      <span>© AMAZONIE-DIGITAL</span>
-      <span>Audiovisuel · Web · Identité digitale</span>
+      <div class="footer-columns">
+        <div class="footer-column footer-intro">
+          <span class="footer-brand">AMAZONIE-DIGITAL</span>
+          <p>Studio créatif indépendant<br />Audiovisuel · Web · Numérique</p>
+        </div>
+        <div class="footer-column">
+          <h3>Le studio</h3>
+          <button data-goto="photo">Audiovisuel & photographie</button>
+          <button data-goto="digital">Création web</button>
+          <a href="#web-formules" data-goto="web-formules">Nos formules web</a>
+        </div>
+        <div class="footer-column">
+          <h3>Formules web</h3>
+          <a href="#web-formules" data-goto="web-formules">Site vitrine</a>
+          <a href="#web-formules" data-goto="web-formules">Site + demandes suivies</a>
+          <a href="#web-formules" data-goto="web-formules">Sites + automatisations et suivi des dépenses</a>
+          <a href="#web-formules" data-goto="web-formules">Service de maintien</a>
+        </div>
+        <div class="footer-column">
+          <h3>Informations</h3>
+          <a href="informations.html#mentions">Mentions légales</a>
+          <a href="informations.html#confidentialite">Confidentialité</a>
+          <a href="informations.html#cookies">Cookies</a>
+          <a href="informations.html#cgv">Conditions de vente</a>
+        </div>
+        <div class="footer-column">
+          <h3>Contact</h3>
+          <span>E-mail à renseigner</span>
+          <span>Téléphone à renseigner</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© AMAZONIE-DIGITAL</span>
+        <a href="informations.html">Informations légales et conditions</a>
+      </div>
     </footer>
 
     <script>
-      // NAVBAR : changement de section
+      /* ---------- 1. Éléments de la page ---------- */
       const tabs = document.querySelectorAll(".tab");
       const sections = document.querySelectorAll(".section");
+      const hoverVideoAreas = document.querySelectorAll(".hover-video-area");
 
-      tabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          const target = tab.dataset.section;
+      /* ---------- 4. Navigation entre onglets et sections ---------- */
+      const activateSection = (target, scrollBehavior = "smooth") => {
+        const requestedTarget = document.getElementById(target);
+        if (!requestedTarget) return;
+        const destination = requestedTarget.classList.contains("section")
+          ? requestedTarget
+          : requestedTarget.closest(".section");
+        if (!destination) return;
 
-          tabs.forEach((t) => t.classList.remove("active"));
-          tab.classList.add("active");
-
-          sections.forEach((section) => {
-            section.classList.toggle("active", section.id === target);
-          });
-
-          const el = document.getElementById(target);
-          if (el) {
-            el.scrollIntoView({ behavior: "smooth" });
-          }
+        tabs.forEach((tab) => {
+          tab.classList.toggle("active", tab.dataset.section === destination.id);
         });
-      });
 
-      // Boutons "Découvrir l'audiovisuel" / "Voir la création web"
-      document.querySelectorAll("[data-goto]").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          e.preventDefault();
-          const target = btn.dataset.goto;
-
-          tabs.forEach((t) => {
-            t.classList.toggle("active", t.dataset.section === target);
-          });
-
-          sections.forEach((section) => {
-            section.classList.toggle("active", section.id === target);
-          });
-
-          const el = document.getElementById(target);
-          if (el) {
-            el.scrollIntoView({ behavior: "smooth" });
-          }
+        sections.forEach((section) => {
+          section.classList.toggle("active", section.id === destination.id);
         });
-      });
 
-      // SCROLL REVEAL 3D — déclenché à chaque fois que l’élément entre dans la zone
-      const reveal3dEls = document.querySelectorAll(".reveal-3d");
+        requestedTarget.scrollIntoView({ behavior: scrollBehavior, block: "start" });
+      };
 
-      const handleReveal3d = () => {
-        const trigger = window.innerHeight * 0.8;
+      /* ---------- 5. Vidéo lue au survol ---------- */
+      const setupHoverVideos = () => {
+        hoverVideoAreas.forEach((area) => {
+          const video = area.querySelector("video");
+          if (!video) return;
 
-        reveal3dEls.forEach((el) => {
-          const rect = el.getBoundingClientRect();
-
-          if (rect.top < trigger && rect.bottom > 0) {
-            el.classList.add("visible");
-          } else {
-            el.classList.remove("visible");
-          }
+          area.addEventListener("mouseenter", () => {
+            video.play().catch(() => {});
+          });
+          area.addEventListener("mouseleave", () => {
+            video.pause();
+            video.currentTime = 0;
+          });
         });
       };
 
-      window.addEventListener("scroll", handleReveal3d);
-      window.addEventListener("load", handleReveal3d);
+      /* ---------- 6. Démarrage ---------- */
+      const initializePage = () => {
+        // Ouvre toujours l’accueil, même si un ancien onglet était mémorisé.
+        if (window.location.hash) {
+          try {
+            history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+          } catch {
+            // L’accueil reste visible même si le navigateur bloque la mise à jour de l’adresse.
+          }
+        }
+
+        activateSection("home", "instant");
+        window.scrollTo({ top: 0, behavior: "instant" });
+      };
+
+      document.body.classList.add("js");
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+      setupHoverVideos();
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => activateSection(tab.dataset.section));
+      });
+
+      document.querySelectorAll("[data-goto]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          activateSection(btn.dataset.goto);
+        });
+      });
+
+      window.addEventListener("load", initializePage, { once: true });
     </script>
   </body>
 </html>
